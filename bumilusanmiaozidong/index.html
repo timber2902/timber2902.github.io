@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不迷路三秒自动跳转入口_快速导航页_稳定跳转入口指南</title>
+<meta name="description" content="不迷路三秒自动跳转入口官方说明页，介绍三秒自动跳转机制、稳定入口使用方式与常见问题，帮助用户在几秒内快速抵达目标页面。">
+<meta name="keywords" content="不迷路三秒自动跳转入口,快速导航页,稳定跳转入口,自动跳转,入口指南">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<style>
+  :root{
+    --brand-1:#1a3a6b;
+    --brand-2:#2f6fb5;
+    --brand-3:#4fa3d8;
+    --accent:#e8a33d;
+    --accent-soft:#fff4e2;
+    --ink:#17222e;
+    --ink-2:#3d4c5c;
+    --ink-3:#6b7b8c;
+    --line:#dde5ee;
+    --bg:#f5f8fc;
+    --bg-2:#ffffff;
+    --ok:#2f9e6f;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(26,58,107,.08);
+    --shadow-lg:0 14px 40px rgba(26,58,107,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{color:var(--brand-1)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h2{font-size:clamp(1.35rem,2.4vw,1.85rem);color:var(--brand-1)}
+  h3{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--ink)}
+  p{margin:0 0 1em;color:var(--ink-2)}
+  .lead{font-size:1.06rem;color:var(--ink-2)}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.18em;
+    color:var(--brand-2);font-weight:700;text-transform:uppercase;
+    background:#e9f2fb;padding:.28rem .7rem;border-radius:999px;margin-bottom:.9rem;
+  }
+
+  /* ============ 顶部导航 ============ */
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand-1);color:#fff;padding:.6rem 1rem;z-index:200}
+  .skip:focus{left:8px;top:8px}
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:1rem;height:66px}
+  .logo{
+    font-weight:800;font-size:1.02rem;color:var(--brand-1);
+    display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+    letter-spacing:.01em;
+  }
+  .logo .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand-2),var(--accent));
+    box-shadow:0 0 0 4px rgba(79,163,216,.18);
+    flex:0 0 auto;
+  }
+  .logo span.long{font-size:.86rem;font-weight:600;color:var(--ink-3)}
+  nav.main{margin-left:auto}
+  nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.45rem .72rem;border-radius:9px;
+    color:var(--ink-2);font-size:.94rem;font-weight:600;transition:.2s;
+  }
+  nav.main a:hover{background:#eaf2fb;color:var(--brand-1)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--brand-2);color:#fff!important;padding:.5rem 1rem;border-radius:10px;
+    font-size:.9rem;font-weight:700;transition:.2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--brand-1);color:#fff!important;transform:translateY(-1px)}
+  .burger{
+    display:none;margin-left:auto;background:#eaf2fb;border:1px solid var(--line);
+    color:var(--brand-1);width:44px;height:44px;border-radius:11px;cursor:pointer;
+    align-items:center;justify-content:center;font-size:1.2rem;
+  }
+  .burger:active{transform:scale(.96)}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% 10%,rgba(79,163,216,.24),transparent 62%),
+      radial-gradient(720px 380px at 6% 88%,rgba(232,163,61,.18),transparent 60%),
+      linear-gradient(160deg,#10305c 0%,#1a3a6b 46%,#26527f 100%);
+    color:#fff;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;position:relative;z-index:2}
+  .hero h1{
+    font-size:clamp(1.6rem,3.6vw,2.65rem);
+    color:#fff;letter-spacing:.01em;margin-bottom:.7rem;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:#d3e2f2;max-width:40rem}
+  .hero .kpis{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.4rem 0 1.6rem;padding:0;list-style:none}
+  .hero .kpis li{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    border-radius:12px;padding:.6rem .9rem;font-size:.86rem;color:#dceaf7;backdrop-filter:blur(4px);
+  }
+  .hero .kpis b{display:block;font-size:1.24rem;color:#fff;letter-spacing:.02em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+    border-radius:11px;padding:.72rem 1.35rem;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#241604}
+  .btn-primary:hover{background:#f2b455;color:#241604;transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,163,61,.35)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.34)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
+  .btn-solid{background:var(--brand-2);color:#fff}
+  .btn-solid:hover{background:var(--brand-1);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+
+  /* 跳转演示卡 */
+  .jump-card{
+    background:rgba(255,255,255,.97);color:var(--ink);border-radius:18px;
+    padding:1.4rem 1.4rem 1.2rem;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.6);
+  }
+  .jump-card h2{font-size:1.02rem;color:var(--brand-1);margin-bottom:.2rem}
+  .jump-card .muted{font-size:.82rem;color:var(--ink-3);margin-bottom:1rem}
+  .count-ring{
+    width:104px;height:104px;margin:.2rem auto 1rem;border-radius:50%;
+    background:conic-gradient(var(--brand-3) var(--p,0deg),#e6eef7 0);
+    display:grid;place-items:center;transition:background .25s linear;
+  }
+  .count-ring > i{
+    width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    font-style:normal;font-weight:800;font-size:1.75rem;color:var(--brand-1);
+    box-shadow:inset 0 0 0 1px var(--line);
+  }
+  .count-ring.done{background:conic-gradient(var(--ok) 360deg,#e6eef7 0)}
+  .count-ring.done > i{color:var(--ok);font-size:1.1rem}
+  .jump-url{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;
+    background:#f0f5fb;border:1px dashed #bcd3ea;color:var(--brand-1);
+    padding:.55rem .7rem;border-radius:9px;word-break:break-all;text-align:center;margin-bottom:.9rem;
+  }
+  .jump-btns{display:flex;gap:.55rem}
+  .jump-btns .btn{flex:1;padding:.6rem .5rem;font-size:.86rem}
+
+  /* ============ 通用 section ============ */
+  section.block{padding:clamp(2.6rem,5.4vw,4.4rem) 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:52rem;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+  .sec-head p{margin-bottom:0}
+
+  /* 卡片网格 */
+  .grid{display:grid;gap:clamp(1rem,2vw,1.5rem)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.35rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c3d9ef}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#e6f1fb,#d3e6f8);color:var(--brand-1);
+    font-weight:800;font-size:1.05rem;margin-bottom:.85rem;
+  }
+  .card h3{margin-bottom:.4rem}
+  .card p{font-size:.94rem;margin-bottom:0;color:var(--ink-2)}
+  .card .tag{
+    display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand-1);
+    background:#eaf2fb;border-radius:999px;padding:.16rem .6rem;margin-bottom:.6rem;
+  }
+
+  /* 流程步骤 */
+  .steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:0}
+  .steps li{
+    counter-increment:s;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;position:relative;box-shadow:var(--shadow);
+  }
+  .steps li::before{
+    content:counter(s,decimal-leading-zero);
+    font-weight:800;font-size:.82rem;color:#fff;background:var(--brand-2);
+    display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:.8rem;
+  }
+  .steps li h3{font-size:1rem;margin-bottom:.35rem}
+  .steps li p{font-size:.9rem;margin:0}
+
+  /* 筛选/搜索区 */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.4rem;
+  }
+  .toolbar input[type=search]{
+    flex:1 1 220px;min-width:0;font-family:inherit;font-size:.94rem;
+    padding:.6rem .85rem;border:1px solid var(--line);border-radius:10px;background:#f8fbfe;color:var(--ink);
+    transition:.2s;
+  }
+  .toolbar input[type=search]:focus{border-color:var(--brand-3);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(79,163,216,.2)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chip{
+    font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;
+    background:#f0f5fb;border:1px solid var(--line);color:var(--ink-2);
+    padding:.38rem .8rem;border-radius:999px;transition:.18s;
+  }
+  .chip:hover{background:#e2eefa;color:var(--brand-1)}
+  .chip[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+  .empty{
+    display:none;text-align:center;color:var(--ink-3);font-size:.94rem;
+    padding:2.2rem 1rem;background:var(--bg-2);border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .empty.show{display:block}
+
+  /* 资讯列表 */
+  .news-item{
+    display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:start;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem 1.2rem;box-shadow:var(--shadow);transition:.2s;
+  }
+  .news-item:hover{border-color:#c3d9ef;transform:translateX(3px)}
+  .news-item .date{
+    font-size:.78rem;font-weight:700;color:var(--brand-2);
+    background:#eaf2fb;border-radius:9px;padding:.4rem .3rem;text-align:center;line-height:1.4;
+  }
+  .news-item .date b{display:block;font-size:1.15rem;color:var(--brand-1)}
+  .news-item h3{font-size:1rem;margin-bottom:.3rem}
+  .news-item p{font-size:.9rem;margin:0;color:var(--ink-2)}
+  .news-meta{font-size:.78rem;color:var(--ink-3);margin-top:.45rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+  /* 互动按钮组 */
+  .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
+  .act{
+    font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.35rem;
+    background:#f2f7fc;border:1px solid var(--line);color:var(--ink-2);
+    padding:.36rem .78rem;border-radius:999px;transition:.18s;
+  }
+  .act:hover{background:#e4eefa;color:var(--brand-1);border-color:#c3d9ef}
+  .act[aria-pressed="true"]{background:var(--accent-soft);border-color:#f0c88a;color:#8a5a10}
+  .act.liked{background:#fdeaf0;border-color:#f3b6c8;color:#b3244f}
+  .act.saved{background:#e9f7f0;border-color:#a9dcc5;color:#1f7a52}
+
+  /* FAQ */
+  .faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);box-shadow:var(--shadow)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq details:last-child{border-bottom:none}
+  .faq summary{
+    cursor:pointer;padding:1.05rem 3rem 1.05rem 1.2rem;font-weight:700;font-size:.98rem;
+    color:var(--brand-1);list-style:none;position:relative;transition:.18s;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{background:#f3f8fd}
+  .faq summary::after{
+    content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+    font-size:1.25rem;font-weight:400;color:var(--brand-2);transition:.2s;
+  }
+  .faq details[open] summary::after{content:"−"}
+  .faq details[open] summary{background:#f3f8fd}
+  .faq .ans{padding:0 1.2rem 1.1rem;font-size:.93rem;color:var(--ink-2)}
+  .faq .ans p:last-child{margin-bottom:0}
+
+  /* 侧栏式双栏 */
+  .two-col{display:grid;grid-template-columns:1.5fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+  .aside-box{
+    background:linear-gradient(165deg,#173a66,#22507f);color:#dbe9f7;border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow-lg);
+  }
+  .aside-box h3{color:#fff;font-size:1.06rem}
+  .aside-box p{color:#c3d7ec;font-size:.92rem}
+  .aside-box ul{margin:0 0 1rem;padding-left:1.1rem;color:#c3d7ec;font-size:.9rem}
+  .aside-box ul li{margin-bottom:.4rem}
+  .aside-box .btn{width:100%;margin-top:.2rem}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+    background:var(--brand-1);color:#fff;padding:.75rem 1.25rem;border-radius:12px;
+    font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);z-index:300;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1),opacity .3s;opacity:0;pointer-events:none;
+    max-width:90vw;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:13px;
+    background:var(--brand-2);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    display:grid;place-items:center;box-shadow:var(--shadow-lg);z-index:150;
+    opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .to-top:hover{background:var(--brand-1)}
+
+  /* CTA 条 */
+  .cta-band{
+    background:linear-gradient(120deg,#173a66,#2f6fb5 62%,#4fa3d8);
+    color:#fff;border-radius:18px;padding:clamp(1.6rem,4vw,2.8rem);
+    display:grid;grid-template-columns:1.4fr .6fr;gap:1.4rem;align-items:center;
+    box-shadow:var(--shadow-lg);
+  }
+  .cta-band h2{color:#fff;margin-bottom:.4rem}
+  .cta-band p{color:#d6e6f6;margin-bottom:0}
+  .cta-band .btn{justify-self:end}
+
+  /* 页脚 */
+  footer.site{
+    background:#0f2a4c;color:#b9cee4;margin-top:0;padding:clamp(2.2rem,4.5vw,3.4rem) 0 1.6rem;
+  }
+  footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.8rem;letter-spacing:.02em}
+  footer.site a{color:#b9cee4}
+  footer.site a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.8rem}
+  .foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+  .foot-grid ul li{margin-bottom:.5rem}
+  .foot-brand .logo{color:#fff;margin-bottom:.7rem}
+  .foot-brand p{color:#9fb9d4;font-size:.9rem;margin-bottom:.8rem}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+    font-size:.82rem;color:#8fa9c4;
+  }
+  .foot-bottom a{color:#8fa9c4}
+  .foot-bottom a:hover{color:#fff}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .jump-card{max-width:520px}
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:1.4rem}
+    .cta-band{grid-template-columns:1fr}
+    .cta-band .btn{justify-self:start}
+  }
+  @media (max-width:768px){
+    body{font-size:15.5px}
+    .burger{display:flex}
+    nav.main{
+      position:absolute;left:0;right:0;top:66px;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow-lg);padding:.5rem .9rem 1rem;
+      display:none;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{padding:.72rem .6rem;font-size:.98rem;border-radius:10px}
+    .nav-cta{display:none}
+    .g3,.g2,.g4,.steps{grid-template-columns:1fr}
+    .news-item{grid-template-columns:74px 1fr;padding:1rem}
+    .hero .kpis li{flex:1 1 42%}
+    .foot-grid{grid-template-columns:1fr}
+    .to-top{right:12px;bottom:14px;width:42px;height:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="不迷路三秒自动跳转入口 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>不迷路三秒自动跳转入口</span>
+      <span class="long" aria-hidden="true">导航说明页</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">☰</button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#how">跳转机制</a></li>
+        <li><a href="#entry">入口清单</a></li>
+        <li><a href="#steps">使用步骤</a></li>
+        <li><a href="#news">动态速览</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与反馈</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#top" id="navJump">开始跳转演示</a>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">快速导航 · 稳定入口</span>
+        <h1 id="hero-title">不迷路三秒自动跳转入口，<em>三秒</em>内直达你要找的页面</h1>
+        <p class="lead" style="color:#cfe1f3">
+          打开页面即进入倒计时，三秒后自动完成跳转，无需手动点击、不必反复搜索。我们把跳转过程做成看得见的进度环，
+          让等待时间可预期、让目标入口更明确，也让每一次访问都留有可回退的余量。
+        </p>
+        <ul class="kpis">
+          <li><b>3 秒</b>默认倒计时时长</li>
+          <li><b>0 次</b>多余手动操作</li>
+          <li><b>随时</b>可取消并留在本页</li>
+          <li><b>多端</b>自适应展示</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#entry">查看入口清单</a>
+          <a class="btn btn-ghost" href="#how">了解跳转机制</a>
+        </div>
+      </div>
+
+      <div class="jump-card" aria-live="polite">
+        <h2>跳转倒计时演示</h2>
+        <p class="muted">点击下方按钮，体验三秒自动跳转的完整过程</p>
+        <div class="count-ring" id="ring" style="--p:0deg"><i id="ringNum">3</i></div>
+        <div class="jump-url" id="jumpUrl">https://example.com/target</div>
+        <div class="jump-btns">
+          <button class="btn btn-solid" id="startJump" type="button">开始跳转</button>
+          <button class="btn btn-ghost" id="cancelJump" type="button" style="background:#f2f7fc;color:#1a3a6b;border-color:#dde5ee">取消</button>
+        </div>
+        <p class="muted" style="margin:.8rem 0 0;text-align:center" id="jumpTip">演示链接为示例地址，不会真实离开本页</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 跳转机制 ================= -->
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">机制说明</span>
+        <h2 id="how-title">不迷路三秒自动跳转入口是怎么工作的</h2>
+        <p>
+          所谓“三秒自动跳转”，指的是一种以固定等待时间为缓冲的页面引导方式。页面加载完成后，倒计时自动启动，
+          三秒结束时跳向你原本要访问的地址。这三秒并不是空等，它承担着确认链接、展示去向、允许反悔三个作用，
+          因此在使用体验上比瞬跳更稳妥。
+        </p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">1</div>
+          <span class="tag">触发</span>
+          <h3>页面加载即计时</h3>
+          <p>访问入口页后，倒计时立刻开始，进度环同步显示剩余时间。你不需要寻找按钮，也不必担心错过点击时机，跳转是被动且确定的。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">2</div>
+          <span class="tag">缓冲</span>
+          <h3>三秒的可读窗口</h3>
+          <p>三秒足够看清目标地址与提示文案，也足够判断是否要继续。若发现地址异常，可以立即取消，把控制权交回自己手里。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">3</div>
+          <span class="tag">抵达</span>
+          <h3>自动完成跳转</h3>
+          <p>倒计时归零后，页面按预设地址跳转。整个过程无需额外点击，适合在移动端单手操作时使用，减少误触与重复查找。</p>
+        </article>
+      </div>
+
+      <div class="two-col" style="margin-top:clamp(1.6rem,3vw,2.4rem)">
+        <div>
+          <h3>为什么采用三秒，而不是零秒或十秒</h3>
+          <p>
+            零秒跳转看似高效，但用户来不及确认去向，一旦入口地址发生变化，容易进入错误页面，反而增加返回成本。
+            十秒以上的等待又显得拖沓，容易被误认为页面卡住。三秒是一个折中点：既保留了确认信息的时间，
+            又不会让等待变成负担。对多数入口场景而言，三秒的节奏与人的阅读习惯较为贴合。
+          </p>
+          <p>
+            同时，三秒倒计时也让页面具备了“可解释性”。进度环、剩余数字、目标地址三者同时呈现，
+            用户清楚知道正在发生什么、还剩多久、会去往哪里。这种透明感是稳定入口体验的核心，
+            也是不迷路三秒自动跳转入口被反复使用的直接原因。
+          </p>
+          <h3 style="margin-top:1.4rem">适用范围与注意事项</h3>
+          <p>
+            该机制适合用于入口汇总、活动引导、临时通知页等场景。使用时应确保目标地址准确、文案清晰，
+            并在显眼位置提供取消与手动前往的选项。若网络环境较慢，倒计时仍以页面脚本时间计算，
+            不会因为资源加载而无限延长，避免出现“永远跳不过去”的错觉。
+          </p>
+        </div>
+        <aside class="aside-box" aria-labelledby="aside-title">
+          <h3 id="aside-title">三秒跳转的三个关键点</h3>
+          <ul>
+            <li>目标地址必须固定且可验证，避免中转多次。</li>
+            <li>倒计时需要可见反馈，进度与数字同步更新。</li>
+            <li>保留取消入口，让用户随时可以留在当前页面。</li>
+          </ul>
+          <p>把这三件事做好，一个入口页就具备了基本的可信度，也更容易被长期收藏使用。</p>
+          <a class="btn btn-primary" href="#entry">浏览入口清单</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 入口清单（筛选 + 交互） ================= -->
+  <section class="block alt" id="entry" aria-labelledby="entry-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">入口清单</span>
+        <h2 id="entry-title">按场景查看常用跳转入口</h2>
+        <p>
+          下面整理了不同使用场景下的入口说明，可输入关键词快速筛选，或点击标签切换分类。
+          每条入口均标注了跳转节奏与适用终端，方便你在不同设备上选择合适的进入方式。
+        </p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <input type="search" id="entrySearch" placeholder="搜索入口名称或场景，例如：移动端、活动页" aria-label="搜索跳转入口">
+        <div class="chips" id="entryChips" role="group" aria-label="入口分类筛选">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-cat="mobile" aria-pressed="false">移动端</button>
+          <button class="chip" type="button" data-cat="desktop" aria-pressed="false">桌面端</button>
+          <button class="chip" type="button" data-cat="activity" aria-pressed="false">活动页</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="entryGrid">
+        <article class="card entry-card" data-cat="mobile" data-text="移动端 快捷入口 手机访问 三秒跳转">
+          <span class="tag">移动端</span>
+          <h3>手机快捷入口</h3>
+          <p>适配小屏阅读，倒计时数字放大显示，按钮置于拇指易触区域。适合在通勤、排队等碎片时间快速进入目标页。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">36</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card entry-card" data-cat="desktop" data-text="桌面端 大屏 入口 宽屏展示 三秒跳转">
+          <span class="tag">桌面端</span>
+          <h3>宽屏稳定入口</h3>
+          <p>面向电脑浏览优化，倒计时与目标地址并排展示，信息密度更高。适合办公场景下需要反复进入同一地址的用户。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">28</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card entry-card" data-cat="activity" data-text="活动页 限时 引导 入口 三秒跳转">
+          <span class="tag">活动页</span>
+          <h3>活动引导入口</h3>
+          <p>用于活动期间的集中引导，三秒内完成跳转并附带去向说明。入口页停留时间短，适合搭配简洁文案使用。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">41</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card entry-card" data-cat="mobile" data-text="移动端 折叠导航 单手操作 入口">
+          <span class="tag">移动端</span>
+          <h3>单手操作模式</h3>
+          <p>导航折叠为抽屉式菜单，减少误触。跳转按钮固定在显眼位置，让三秒等待期间的操作路径更短。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">19</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card entry-card" data-cat="desktop" data-text="桌面端 多标签 并行入口 说明">
+          <span class="tag">桌面端</span>
+          <h3>多标签并行入口</h3>
+          <p>支持在多个标签页中同时打开，倒计时互不干扰。适合需要对照查看多个目标页面的工作场景。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">23</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card entry-card" data-cat="activity" data-text="活动页 临时通知 公告 入口">
+          <span class="tag">活动页</span>
+          <h3>临时通知入口</h3>
+          <p>用于临时公告场景，三秒倒计时结束后跳转至正式页面。入口页保留关键提示，避免用户在等待中产生疑问。</p>
+          <div class="actions">
+            <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">15</span></button>
+            <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="entryEmpty">没有匹配的入口，换个关键词或切换分类试试。</div>
+    </div>
+  </section>
+
+  <!-- ================= 使用步骤 ================= -->
+  <section class="block" id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">使用流程</span>
+        <h2 id="steps-title">四步完成一次稳定跳转</h2>
+        <p>从打开入口页到抵达目标地址，整个过程可以压缩在数秒之内。以下步骤帮助你更清楚地掌握节奏。</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>打开入口页</h3>
+          <p>访问不迷路三秒自动跳转入口页面，页面会立即呈现倒计时区域与目标地址说明。</p>
+        </li>
+        <li>
+          <h3>核对目标地址</h3>
+          <p>利用三秒窗口确认地址是否为你预期的页面，若地址异常可随时取消跳转。</p>
+        </li>
+        <li>
+          <h3>等待倒计时结束</h3>
+          <p>进度环与数字同步变化，时间归零后页面自动完成跳转，无需额外点击。</p>
+        </li>
+        <li>
+          <h3>抵达并继续操作</h3>
+          <p>进入目标页面后即可正常浏览。如需再次使用，可将入口页加入收藏以便下次快速访问。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 动态速览 ================= -->
+  <section class="block alt" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">动态速览</span>
+        <h2 id="news-title">入口使用相关的近期信息</h2>
+        <p>以下内容围绕入口跳转、节奏优化与使用习惯展开，帮助你了解不迷路三秒自动跳转入口的近况。</p>
+      </div>
+
+      <div class="grid" style="gap:1rem">
+        <article class="news-item">
+          <div class="date"><b>12/03</b>更新</div>
+          <div>
+            <h3>三秒倒计时交互再优化，进度反馈更直观</h3>
+            <p>新增环形进度与数字同步显示，倒计时归零后状态切换更明确。用户在等待期间可以随时取消，取消后页面保持在入口页不跳转。</p>
+            <div class="news-meta"><span>交互体验</span><span>阅读约 2 分钟</span></div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">52</span></button>
+              <button class="act share" type="button">↗ 分享提示</button>
+              <button class="act copy" type="button" data-copy="https://example.com/#news">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date"><b>11/28</b>整理</div>
+          <div>
+            <h3>移动端入口适配清单更新，单手操作更顺手</h3>
+            <p>针对小屏设备调整了按钮尺寸与间距，导航折叠后层级更扁。跳转按钮上移到拇指舒适区，减少长距离滑动带来的操作负担。</p>
+            <div class="news-meta"><span>移动适配</span><span>阅读约 3 分钟</span></div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">37</span></button>
+              <button class="act share" type="button">↗ 分享提示</button>
+              <button class="act copy" type="button" data-copy="https://example.com/#news">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date"><b>11/19</b>观察</div>
+          <div>
+            <h3>入口页停留时长与跳转成功率的关系观察</h3>
+            <p>从使用反馈看，三秒等待能明显降低误入错误地址的概率。用户普遍倾向于在倒计时期间确认一次目标地址，再安心等待跳转完成。</p>
+            <div class="news-meta"><span>使用观察</span><span>阅读约 2 分钟</span></div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">44</span></button>
+              <button class="act share" type="button">↗ 分享提示</button>
+              <button class="act copy" type="button" data-copy="https://example.com/#news">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date"><b>11/06</b>说明</div>
+          <div>
+            <h3>关于跳转地址固定的说明与建议</h3>
+            <p>入口页建议使用固定地址，减少中途多级跳转。若目标地址发生变更，应及时同步更新入口说明，避免用户在三秒内看到不一致的信息。</p>
+            <div class="news-meta"><span>地址规范</span><span>阅读约 2 分钟</span></div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="n">31</span></button>
+              <button class="act share" type="button">↗ 分享提示</button>
+              <button class="act copy" type="button" data-copy="https://example.com/#news">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于三秒自动跳转的疑问解答</h2>
+        <p>点击问题即可展开答案，以下内容覆盖倒计时、取消操作、移动端使用等高频疑问。</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>三秒倒计时可以暂停或延长时间吗？</summary>
+          <div class="ans"><p>倒计时默认按三秒执行，期间可点击“取消”留在当前页面，但不会暂停计时。若需要更多确认时间，建议先取消跳转，确认完成后再手动前往目标地址。</p></div>
+        </details>
+        <details>
+          <summary>点击取消后还能继续跳转吗？</summary>
+          <div class="ans"><p>可以。取消只是中断当前的自动跳转，入口页会恢复到初始状态。再次点击开始跳转即可重新进入三秒倒计时流程，不会影响后续使用。</p></div>
+        </details>
+        <details>
+          <summary>移动端打开时按钮位置会变吗？</summary>
+          <div class="ans"><p>会小幅调整。小屏设备下导航折叠为菜单，跳转按钮与倒计时区域整体上移，方便单手拇指操作，同时保证文字不因缩放而过小。</p></div>
+        </details>
+        <details>
+          <summary>为什么倒计时结束后页面没有变化？</summary>
+          <div class="ans"><p>演示按钮仅为交互示例，不会真实离开本页。实际使用时，入口页会根据配置的地址完成跳转；若浏览器拦截了跳转，可尝试手动点击目标地址。</p></div>
+        </details>
+        <details>
+          <summary>入口页适合长期收藏吗？</summary>
+          <div class="ans"><p>适合。入口页信息稳定、文案清晰，作为固定的访问起点可以减少重复搜索。建议将页面加入浏览器收藏夹，需要时直接打开即可。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA + 联系 ================= -->
+  <section class="block alt" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="contact-title">把不迷路三秒自动跳转入口设为常用起点</h2>
+          <p>收藏本页、复制链接或分享给需要的人。跳转过程保持透明，三秒之后你总能知道自己在哪、要去哪。</p>
+        </div>
+        <button class="btn btn-primary" id="copyPage" type="button">复制本页链接</button>
+      </div>
+
+      <div class="grid g3" style="margin-top:clamp(1.6rem,3vw,2.4rem)">
+        <article class="card">
+          <h3>意见反馈</h3>
+          <p>对入口说明、倒计时体验或文案表述有建议，可通过反馈入口告知，我们会据此调整页面细节。</p>
+          <div class="actions">
+            <button class="act" id="feedbackBtn" type="button">✎ 提交反馈</button>
+          </div>
+        </article>
+        <article class="card">
+          <h3>链接分享</h3>
+          <p>将入口页分享给同事或朋友，对方打开后同样会看到完整的倒计时与取消说明，减少口头解释成本。</p>
+          <div class="actions">
+            <button class="act share" type="button">↗ 获取分享提示</button>
+          </div>
+        </article>
+        <article class="card">
+          <h3>使用提醒</h3>
+          <p>请以实际目标地址为准，入口页仅承担引导作用。若发现地址异常，建议取消跳转并核对来源后再继续。</p>
+          <div class="actions">
+            <button class="act" id="reportBtn" type="button">⚑ 举报异常</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot" aria-hidden="true"></span><span>不迷路三秒自动跳转入口</span></div>
+        <p>一个专注于跳转节奏与入口清晰度的导航说明页，用三秒时间换取一次确认，让每次进入都更笃定。</p>
+        <p style="font-size:.82rem;color:#7f9bb8">本页为入口说明与交互演示页面。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#how">跳转机制</a></li>
+          <li><a href="#entry">入口清单</a></li>
+          <li><a href="#steps">使用步骤</a></li>
+          <li><a href="#news">动态速览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关说明</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">意见反馈</a></li>
+          <li><a href="#top">回到顶部</a></li>
+          <li><a href="#entry">筛选入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul>
+          <li>不迷路三秒自动跳转入口</li>
+          <li>快速导航页</li>
+          <li>稳定跳转入口</li>
+          <li>三秒倒计时跳转</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 不迷路三秒自动跳转入口 · 页面内容仅供参考</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "不迷路三秒自动跳转入口",
+      "alternateName": "不迷路三秒自动跳转入口导航说明页",
+      "url": "https://example.com/",
+      "description": "介绍不迷路三秒自动跳转入口的跳转机制、入口清单与常见问题，帮助用户在数秒内快速抵达目标页面。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "name": "不迷路三秒自动跳转入口",
+      "description": "以三秒倒计时为节奏的快速导航与跳转入口说明页。",
+      "slogan": "三秒确认，放心抵达"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var mainnav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mainnav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainnav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','展开导航菜单');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* ---------- 跳转倒计时演示 ---------- */
+  var ring = document.getElementById('ring');
+  var ringNum = document.getElementById('ringNum');
+  var startBtn = document.getElementById('startJump');
+  var cancelBtn = document.getElementById('cancelJump');
+  var tip = document.getElementById('jumpTip');
+  var timer = null;
+  var remain = 3;
+  var TOTAL = 3;
+
+  function paint(){
+    var deg = ((TOTAL - remain) / TOTAL) * 360;
+    ring.style.setProperty('--p', deg + 'deg');
+    ringNum.textContent = remain;
+  }
+  function resetJump(msg){
+    clearInterval(timer); timer = null;
+    remain = TOTAL;
+    ring.classList.remove('done');
+    ring.style.setProperty('--p','0deg');
+    ringNum.textContent = TOTAL;
+    startBtn.disabled = false;
+    startBtn.textContent = '开始跳转';
+    tip.textContent = msg || '演示链接为示例地址，不会真实离开本页';
+  }
+  startBtn.addEventListener('click', function(){
+    if(timer) return;
+    remain = TOTAL;
+    ring.classList.remove('done');
+    paint();
+    startBtn.disabled = true;
+    startBtn.textContent = '跳转中…';
+    tip.textContent = '倒计时进行中，可随时点击取消';
+    timer = setInterval(function(){
+      remain--;
+      if(remain <= 0){
+        clearInterval(timer); timer = null;
+        ring.style.setProperty('--p','360deg');
+        ring.classList.add('done');
+        ringNum.textContent = '完成';
+        startBtn.textContent = '已完成演示';
+        tip.textContent = '演示完成：实际使用时页面会在此刻跳转';
+        toast('三秒倒计时结束，演示跳转完成');
+      } else {
+        paint();
+      }
+    }, 1000);
+  });
+  cancelBtn.addEventListener('click', function(){
+    if(timer || remain !== TOTAL || ring.classList.contains('done')){
+      resetJump('已取消本次跳转，可重新开始');
+      toast('已取消自动跳转');
+    } else {
+      resetJump('演示链接为示例地址，不会真实离开本页');
+      toast('当前未在跳转中');
+    }
+  });
+  document.getElementById('navJump').addEventListener('click', function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* ---------- 入口搜索 + 标签筛选 ---------- */
+  var search = document.getElementById('entrySearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#entryChips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.entry-card'));
+  var empty = document.getElementById('entryEmpty');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-text') || '') + ' ' + card.textContent.toLowerCase();
+      var catOK = activeCat === 'all' || cat === activeCat;
+      var qOK = !q || text.toLowerCase().indexOf(q) > -1;
+      var show = catOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+  search.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.n');
+      var num = parseInt(numEl.textContent, 10) || 0;
+      var on = likeBtn.getAttribute('aria-pressed') === 'true';
+      likeBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      likeBtn.classList.toggle('liked', !on);
+      numEl.textContent = on ? (num - 1) : (num + 1);
+      toast(on ? '已取消喜欢' : '已记录你的喜欢');
+      return;
+    }
+    var saveBtn = e.target.closest('.act.save');
+    if(saveBtn){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      toast(saved ? '已取消收藏' : '已加入收藏');
+      return;
+    }
+    var shareBtn = e.target.closest('.act.share');
+    if(shareBtn){
+      toast('已生成分享提示，可复制页面地址后发送');
+      return;
+    }
+    var copyBtn = e.target.closest('.act.copy');
+    if(copyBtn){
+      copyToClipboard(copyBtn.getAttribute('data-copy') || location.href);
+      return;
+    }
+  });
+
+  /* ---------- 复制 ---------- */
+  function copyToClipboard(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('链接已复制到剪贴板');
+    }catch(err){
+      toast('复制失败，请手动选择地址复制');
+    }
+  }
+  document.getElementById('copyPage').addEventListener('click', function(){
+    copyToClipboard(location.href.split('#')[0]);
+  });
+
+  /* ---------- 反馈 / 举报 ---------- */
+  document.getElementById('feedbackBtn').addEventListener('click', function(){
+    toast('反馈入口已记录，感谢你的建议');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    toast('已收到异常举报，我们会尽快核查');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* ---------- 初始化 ---------- */
+  paint();
+})();
+</script>
+</body>
+</html>
